@@ -494,7 +494,7 @@ P(loss > ${fm(xx)}): ${pcs(ef.p)} → ${pcs(st.c.exc[f].p)}</pre></li>`);
   // ---------- charts ----------
   const ns = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs, txt) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; };
-  const COL = { acc: '#6fd3a0', gold: '#f2c46d', blue: '#7fb2ff', red: '#f2818a', text: '#e6ebf2', grid: '#1c2638', axis: '#2a3850' };
+  const COL = { ok: '#2E7D4F', acc: '#0F1E33', gold: '#C27F00', blue: '#2F6DB5', red: '#B3261E', text: '#0F1E33', grid: '#ECE9E2', axis: '#BDB8AC' };
   const NICE = [1e6, 3e6, 1e7, 3e7, 1e8, 3e8, 1e9, 3e9, 1e10];
   let lecGeom = null;
 
@@ -547,8 +547,8 @@ P(loss > ${fm(xx)}): ${pcs(ef.p)} → ${pcs(st.c.exc[f].p)}</pre></li>`);
       if (scale === 'log' && p <= 0) break;
       up.push(`${X(x).toFixed(1)},${Y(hi).toFixed(1)}`); dn.push(`${X(x).toFixed(1)},${Y(lo).toFixed(1)}`);
     }
-    if (up.length) svg.appendChild(el('path', { d: `M${up.join('L')}L${dn.reverse().join('L')}Z`, fill: 'rgba(111,211,160,.16)' }));
-    for (let k = 0; k < step; k++) svg.appendChild(el('path', { d: pts(m.states[k].b.curve), fill: 'none', stroke: 'rgba(230,235,242,.2)', 'stroke-width': 1.1 }));
+    if (up.length) svg.appendChild(el('path', { d: `M${up.join('L')}L${dn.reverse().join('L')}Z`, fill: 'rgba(15,30,51,.12)' }));
+    for (let k = 0; k < step; k++) svg.appendChild(el('path', { d: pts(m.states[k].b.curve), fill: 'none', stroke: 'rgba(15,30,51,.14)', 'stroke-width': 1.1 }));
     if (st.c) svg.appendChild(el('path', { d: pts(st.c.curve), fill: 'none', stroke: COL.blue, 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
     svg.appendChild(el('path', { d: pts(cv), fill: 'none', stroke: COL.acc, 'stroke-width': 2.8 }));
     // appetite
@@ -562,9 +562,9 @@ P(loss > ${fm(xx)}): ${pcs(ef.p)} → ${pcs(st.c.exc[f].p)}</pre></li>`);
     apPts.forEach(q => placed.push({ x0: q[0] - 8, x1: q[0] + 8, y0: q[1] - 8, y1: q[1] + 8 }));
     ap.forEach(a => {
       const e = st.b.exc[a.i], s = statusOf(e.p, e.se, a.p / 100), cx = X(a.x * 1000), cy = Y(a.p / 100);
-      const fill = s === 'in' ? COL.acc : s === 'out' ? COL.red : COL.gold;
+      const fill = s === 'in' ? COL.ok : s === 'out' ? COL.red : COL.gold;
       if (a.i === state.focus) svg.appendChild(el('circle', { cx, cy, r: 9.5, fill: 'none', stroke: COL.gold, 'stroke-width': 1.5 }));
-      svg.appendChild(el('circle', { cx, cy, r: 5.5, fill, stroke: '#0a0e16', 'stroke-width': 2 }));
+      svg.appendChild(el('circle', { cx, cy, r: 5.5, fill, stroke: '#FFFFFF', 'stroke-width': 2 }));
       const label = `${fm(a.x * 1000)} ≤ ${pcs(a.p / 100)}`, tw = label.length * 6.9 + 10, th = 18;
       const cands = [];
       [[14, -30], [14, 12], [-14 - tw, -30], [-14 - tw, 12], [14, -52], [-14 - tw, -52], [-tw / 2, -40], [-tw / 2, 18], [14, 34], [-14 - tw, 34]].forEach(([dx, dy]) => cands.push({ x0: cx + dx, y0: cy + dy, x1: cx + dx + tw, y1: cy + dy + th }));
@@ -578,8 +578,8 @@ P(loss > ${fm(xx)}): ${pcs(ef.p)} → ${pcs(st.c.exc[f].p)}</pre></li>`);
       let best = cands[0], bs = Infinity;
       cands.forEach((b, k) => { const v = score(b) + k * 0.5; if (v < bs){ bs = v; best = b; } });
       placed.push(best);
-      svg.appendChild(el('line', { x1: cx, y1: cy, x2: Math.max(best.x0, Math.min(best.x1, cx)), y2: Math.max(best.y0, Math.min(best.y1, cy)), stroke: 'rgba(242,196,109,.55)', 'stroke-width': 1 }));
-      svg.appendChild(el('rect', { x: best.x0, y: best.y0, width: tw, height: th, rx: 4, fill: '#0d1420', stroke: 'rgba(242,196,109,.45)', 'stroke-width': 1 }));
+      svg.appendChild(el('line', { x1: cx, y1: cy, x2: Math.max(best.x0, Math.min(best.x1, cx)), y2: Math.max(best.y0, Math.min(best.y1, cy)), stroke: 'rgba(194,127,0,.55)', 'stroke-width': 1 }));
+      svg.appendChild(el('rect', { x: best.x0, y: best.y0, width: tw, height: th, rx: 4, fill: '#FFFFFF', stroke: 'rgba(194,127,0,.45)', 'stroke-width': 1 }));
       svg.appendChild(el('text', { x: best.x0 + tw / 2, y: best.y0 + 13, 'text-anchor': 'middle', style: `fill:${COL.gold};font-weight:600` }, label));
     });
     svg.appendChild(el('text', { x: W - R, y: T + 12, 'text-anchor': 'end', style: `fill:${COL.text};font-weight:600` }, `${fyrs(st.n)} years · ALE ${fm(st.b.mean)} · 1-in-100 ${fm(st.b.q99)}`));
@@ -616,7 +616,7 @@ P(loss > ${fm(xx)}): ${pcs(ef.p)} → ${pcs(st.c.exc[f].p)}</pre></li>`);
     state.scen.forEach((s, i) => {
       const y = T + i * rowH, nm = s.name.length > 32 ? s.name.slice(0, 31) + '…' : s.name;
       const isT = st.c && state.ctrl.target === i;
-      svg.appendChild(el('text', { x: L - 10, y: y + 15, 'text-anchor': 'end', style: `fill:${isT ? COL.text : '#b9c3d1'};font-family:Inter,sans-serif;font-size:12.5px` }, nm));
+      svg.appendChild(el('text', { x: L - 10, y: y + 15, 'text-anchor': 'end', style: `fill:${isT ? COL.text : '#33425A'};font-family:Inter,sans-serif;font-size:12.5px` }, nm));
       const w = vals[i] / vmax * (W - L - R);
       svg.appendChild(el('rect', { x: L, y: y + 5, width: Math.max(1, w), height: isT ? 10 : 14, rx: 3, fill: COL.acc, opacity: 0.9 }));
       if (isT){ const wc = cv[i] / vmax * (W - L - R); svg.appendChild(el('rect', { x: L, y: y + 18, width: Math.max(1, wc), height: 7, rx: 2, fill: COL.blue })); }
@@ -653,9 +653,9 @@ P(loss > ${fm(xx)}): ${pcs(ef.p)} → ${pcs(st.c.exc[f].p)}</pre></li>`);
       svg.appendChild(el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }, fmt(v)));
     }
     S.forEach(s => { if ([100, 1000, 10000, 100000].includes(s.n)) svg.appendChild(el('text', { x: X(s.n), y: H - 10, 'text-anchor': 'middle' }, fyrs(s.n))); });
-    svg.appendChild(el('text', { x: W - R, y: H - 10, 'text-anchor': 'end', style: 'fill:#5b6678' }, ''));
+    svg.appendChild(el('text', { x: W - R, y: H - 10, 'text-anchor': 'end', style: 'fill:#626C7E' }, ''));
     const up = S.map((s, k) => `${X(s.n).toFixed(1)},${Y(V[k][2]).toFixed(1)}`), dn = S.map((s, k) => `${X(s.n).toFixed(1)},${Y(V[k][1]).toFixed(1)}`).reverse();
-    svg.appendChild(el('path', { d: `M${up.join('L')}L${dn.join('L')}Z`, fill: 'rgba(111,211,160,.14)' }));
+    svg.appendChild(el('path', { d: `M${up.join('L')}L${dn.join('L')}Z`, fill: 'rgba(15,30,51,.11)' }));
     if (ref != null){
       svg.appendChild(el('line', { x1: L, x2: W - R, y1: Y(ref), y2: Y(ref), stroke: COL.text, 'stroke-dasharray': '6 4', opacity: .55 }));
       svg.appendChild(el('text', { x: W - R - 4, y: Y(ref) - 6, 'text-anchor': 'end' }, refLab));
@@ -663,10 +663,10 @@ P(loss > ${fm(xx)}): ${pcs(ef.p)} → ${pcs(st.c.exc[f].p)}</pre></li>`);
     if (S[0].c) svg.appendChild(el('path', { d: 'M' + S.map(s => `${X(s.n).toFixed(1)},${Y(ctrlGet(s)).toFixed(1)}`).join('L'), fill: 'none', stroke: COL.blue, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }));
     svg.appendChild(el('path', { d: 'M' + S.map((s, k) => `${X(s.n).toFixed(1)},${Y(V[k][0]).toFixed(1)}`).join('L'), fill: 'none', stroke: COL.acc, 'stroke-width': 2.6 }));
     S.forEach((s, k) => svg.appendChild(el('circle', { cx: X(s.n), cy: Y(V[k][0]), r: 3, fill: COL.acc, opacity: k <= step ? 1 : .35 })));
-    if (step < NS - 1) svg.appendChild(el('rect', { x: X(S[step].n) + 4, y: T, width: X(NMAX) - X(S[step].n), height: H - T - B, fill: 'rgba(10,14,22,.58)' }));
+    if (step < NS - 1) svg.appendChild(el('rect', { x: X(S[step].n) + 4, y: T, width: X(NMAX) - X(S[step].n), height: H - T - B, fill: 'rgba(242,241,238,.74)' }));
     const cx = X(S[step].n);
     svg.appendChild(el('line', { x1: cx, x2: cx, y1: T, y2: H - B, stroke: COL.text, 'stroke-width': 1, opacity: .5 }));
-    svg.appendChild(el('circle', { cx, cy: Y(V[step][0]), r: 5.5, fill: COL.acc, stroke: '#0a0e16', 'stroke-width': 2 }));
+    svg.appendChild(el('circle', { cx, cy: Y(V[step][0]), r: 5.5, fill: '#E39400', stroke: '#0F1E33', 'stroke-width': 2 }));
     const hit = el('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent', style: 'cursor:pointer' });
     hit.addEventListener('click', ev => {
       const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
